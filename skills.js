@@ -9,6 +9,20 @@ const certs = "https://cert-3nyl.onrender.com";
 
 globalThis.PROFILE = {
   name: "Abdi",
+  stack: [
+    ["go", "golang"],
+    ["rust", "tokio"],
+    ["docker", "docker"],
+    ["kubernetes", "kubernetes"],
+    ["amazonwebservices", "ec2"],
+    ["postgresql", "sql"],
+    ["apachekafka", "kafka"],
+    ["nginx", "nginx"],
+    ["githubactions", "actions"],
+    ["grafana", "prometheus"],
+    ["python", "python"],
+    ["typescript", "typescript"],
+  ],
   title: "Backend engineer working in Go and Rust, on AWS",
   about: "I build APIs, payment systems and search, and I handle the infrastructure they run on.",
   place: "Addis Ababa",

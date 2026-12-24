@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abdi | Go, DevOps &amp; System Design</title>
 <meta name="description" content="Backend engineer working in Go and Rust, on AWS. Explore an interactive payment pipeline and my skills graph.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 2v12M4 5c0 4 8 1 8 6' fill='none' stroke='%23007a99' stroke-width='2'/%3E%3Ccircle cx='4' cy='3' r='2' fill='%23007a99'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23b03f12'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/orbit.webp">
 <style>
 :root {
   color-scheme: light dark;
@@ -72,22 +72,50 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; al
 </head>
 <body>
 <div class="wrap">
-  <nav>
-    <a class="brand" href="#"><svg width="33" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fa6024" d="M0 10 16 1 32 10 16 19ZM0 14l16 9 16-9v6l-16 9L0 20Z"/></svg>Abdi</a>
-    <a href="#lab">System lab</a><a href="#skills">Skills</a>
-    <a id="github">GitHub ↗</a>
-  </nav>
-  <header>
-    <svg id="terrain" viewBox="0 0 560 220" aria-hidden="true"></svg>
-    <div class="intro">
-      <h1>Hi, I’m <span id="name"></span><span class="orange">.</span></h1>
-      <p>I’m a backend engineer building distributed systems in <strong>Go</strong> and running them at scale on <strong>AWS</strong>.</p>
-      <div id="links"></div>
+  <aside>
+    <div class="identity">
+      <img class="avatar" src="assets/orbit.webp" alt="Pixel art astronaut">
+      <div><strong id="name"></strong><a id="handle"></a></div>
     </div>
-  </header>
+    <p>Backend engineer building APIs, payment systems and cloud infrastructure.</p>
+    <a id="github" aria-label="View GitHub profile"><img src="assets/github.svg" alt="">View GitHub profile</a>
+    <div id="links"></div>
+    <section class="certificates">
+      <h3>Certifications</h3>
+      <a href="#saa"><img src="assets/verified.svg" alt="">AWS Solutions Architect<br>Associate</a>
+      <a href="#practitioner"><img src="assets/verified.svg" alt="">AWS Cloud Practitioner</a>
+    </section>
+  </aside>
+  <article>
+    <nav>
+      <a href="#profile"><img src="assets/book.svg" alt="">README.md</a>
+      <a href="#lab">System lab</a>
+      <a href="#skills">Skills graph</a>
+    </nav>
+    <header id="profile">
+      <img class="signal" src="assets/signal.webp" alt="A human hand and a robotic hand exchanging a spark">
+      <h1>Hi, I’m Abdi</h1>
+      <p class="role">Backend Engineer</p>
+      <p class="specialties">Go <span>/</span> DevOps <span>/</span> System Design</p>
+    </header>
+    <section>
+      <h2 class="heading"><img src="assets/rocket.svg" alt="">About me</h2>
+      <div class="about">
+        <div>
+          <p>I’m a backend engineer based in <strong>Addis Ababa</strong>. I write services in <strong>Go</strong> and <strong>Rust</strong> and run them on <strong>AWS</strong>.</p>
+          <p>I work on payment APIs, bank integrations and search. I use queues to handle spikes in traffic and Kubernetes to scale workers as demand changes.</p>
+          <a class="try" href="#lab">Try the payment simulator <img src="assets/arrow-down.svg" alt=""></a>
+        </div>
+        <img src="assets/console.webp" alt="Astronaut coding at a terminal on the moon">
+      </div>
+    </section>
+    <section>
+      <h2 class="heading"><img src="assets/stack.svg" alt="">Tech stack</h2>
+      <div id="stack"></div>
+    </section>
   <section id="lab" aria-label="Interactive system lab">
     <div class="labTitle">
-      <div><small>01 / INTERACTIVE SYSTEM LAB</small><h2>Payment pipeline</h2></div>
+      <div><small>INTERACTIVE SYSTEM LAB</small><h2>Payment pipeline</h2></div>
       <span id="health" role="status"></span>
     </div>
     <div id="diagram" aria-label="Payment flow, select a component for design notes"></div>
@@ -101,7 +129,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; al
     <div class="console"><b aria-hidden="true">❯</b><span id="event"></span><span>SIMULATION</span></div>
     <div id="notes" hidden><button aria-label="Close design notes">×</button><strong></strong><p></p><a></a></div>
   </section>
-  <section id="skills"><small>02 / SKILLS</small><h2>Skills as a Git graph</h2></section>
+  <section id="skills"><small>SKILLS</small><h2>Skills as a Git graph</h2></section>
   <form class="prompt" id="form">
     <span aria-hidden="true">$</span>
     <input id="cmd" aria-label="Search skills or type a git command" placeholder="Search, or try: git show stripe" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -113,6 +141,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; al
     <div class="log" id="log"></div>
     <section id="show" aria-label="Selected skill" aria-live="polite"></section>
   </main>
+  </article>
   <noscript>This page needs JavaScript. The same skills are listed at <a href="https://github.com/Abdi-Beyond">github.com/Abdi-Beyond</a>.</noscript>
 </div>
 
@@ -134,11 +163,18 @@ function el(tag, props = {}, ...kids) {
 const tint = (node, id) => { node.classList.add("b-" + id); return node; };
 
 const vars = (key) => BRANCHES.map((b) => `.b-${b.id}{--c:${b[key]}}`).join("");
-document.head.append(el("style", { textContent: `${vars("light")}@media (prefers-color-scheme:dark){${vars("dark")}}` }));
+document.head.append(el("style", { textContent: `${vars("dark")}` }));
 
 $("name").textContent = me.name;
-$("github").href = me.github;
-$("links").append(el("a", { href: "mailto:" + me.email, textContent: me.email }), el("span", { textContent: me.place }));
+$("github").href = $("handle").href = me.github;
+$("handle").textContent = me.github.split("/").pop();
+const icon = (name) => el("img",{src:"assets/"+name+".svg",alt:""});
+$("links").append(el("span", {},icon("location"),me.place),el("a", {href:"mailto:"+me.email},icon("mail"),me.email));
+for (const [logo,id] of me.stack) {
+  const title = find(id).name;
+  $("stack").append(el("a",{href:"#"+id,title},el("img",{src:"assets/"+logo+".svg",alt:title})));
+}
+
 function visible() {
   const q = state.query.toLowerCase();
   return BRANCHES

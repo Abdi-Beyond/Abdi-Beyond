@@ -1,22 +1,3 @@
-// Draw a perspective mesh, painting nearer ridges over distant ones.
-function landscape() {
-  let svg = '<circle cx="362" cy="84" r="57" fill="#ff642b"/>';
-  for (let z = 0; z < 36; z++) {
-    const points = [];
-    for (let i = 0; i <= 70; i++) {
-      const x = i * 8;
-      const peak = (cx, cz, w, d) => Math.exp(-(((x-cx)/w)**2 + ((z-cz)/d)**2));
-      const height = 104*peak(269,12,80,10) + 74*peak(458,17,84,11)
-        + 52*peak(135,19,76,10) + 39*peak(350,26,95,8);
-      const y = 139 + z*2.25 - height*(1+.09*Math.sin(x/17+z/4)+.04*Math.cos(x/7-z/5)) + 6*Math.sin(x/35+z/4);
-      points.push(x+','+y.toFixed(1));
-    }
-    svg += '<path d="M'+points.join(' ')+' V240 H0Z" fill="#faf9f5" stroke="#383935" stroke-width=".75"/>';
-  }
-  $('terrain').innerHTML = svg;
-}
-landscape();
-
 // Isometric hardware, with a shared chassis and individual service symbols.
 function rack(y, orange = false) {
   return `<g transform="translate(0 ${y})" stroke="#242524" stroke-width="1.7" stroke-linejoin="round">
