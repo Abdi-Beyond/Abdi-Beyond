@@ -174,3 +174,8 @@ h2{font-size:21px}
  #diagram{padding-inline:10px}
  .console span:last-child{font-size:8px}
 }
+.banner{position:relative}
+.signal{height:auto}
+#motion{position:absolute;right:0;top:0;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--soft)}
+#motion:hover{color:var(--blue);border-color:currentColor}
+@media(prefers-reduced-motion:reduce){#motion{display:none}}

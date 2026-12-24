@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abdi | Go, DevOps &amp; System Design</title>
-<meta name="description" content="Backend engineer working in Go and Rust, on AWS. Explore an interactive payment pipeline and my skills graph.">
+<meta name="description" content="Backend and DevOps engineer working in Go and Rust on AWS. Explore an interactive payment pipeline and my skills graph.">
 <link rel="icon" href="assets/orbit.webp">
 <style>
 :root {
@@ -77,7 +77,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; al
       <img class="avatar" src="assets/orbit.webp" alt="Pixel art astronaut">
       <div><strong id="name"></strong><a id="handle"></a></div>
     </div>
-    <p>Backend engineer building APIs, payment systems and cloud infrastructure.</p>
+    <p id="bio"></p>
     <a id="github" aria-label="View GitHub profile"><img src="assets/github.svg" alt="">View GitHub profile</a>
     <div id="links"></div>
     <section class="certificates">
@@ -93,17 +93,20 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; al
       <a href="#skills">Skills graph</a>
     </nav>
     <header id="profile">
-      <img class="signal" src="assets/signal.webp" alt="A human hand and a robotic hand exchanging a spark">
+      <div class="banner">
+      <img class="signal" id="signal" width="1600" height="572" src="assets/pair-programming.svg" alt="Abdi and AI pair programming in Go, adding a request timeout and testing the change">
+      <button id="motion" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
+      </div>
       <h1>Hi, I’m Abdi</h1>
-      <p class="role">Backend Engineer</p>
+      <p class="role" id="role"></p>
       <p class="specialties">Go <span>/</span> DevOps <span>/</span> System Design</p>
     </header>
     <section>
       <h2 class="heading"><img src="assets/rocket.svg" alt="">About me</h2>
       <div class="about">
         <div>
-          <p>I’m a backend engineer based in <strong>Addis Ababa</strong>. I write services in <strong>Go</strong> and <strong>Rust</strong> and run them on <strong>AWS</strong>.</p>
-          <p>I work on payment APIs, bank integrations and search. I use queues to handle spikes in traffic and Kubernetes to scale workers as demand changes.</p>
+          <p>I’m a backend and DevOps engineer based in <strong>Addis Ababa</strong>. I write services in <strong>Go</strong> and <strong>Rust</strong> and run them on <strong>AWS</strong>.</p>
+          <p>I automate deployments with GitHub Actions, scale workers on Kubernetes and use Prometheus and Grafana to monitor payment services.</p>
           <a class="try" href="#lab">Try the payment simulator <img src="assets/arrow-down.svg" alt=""></a>
         </div>
         <img src="assets/console.webp" alt="Astronaut coding at a terminal on the moon">
@@ -166,6 +169,18 @@ const vars = (key) => BRANCHES.map((b) => `.b-${b.id}{--c:${b[key]}}`).join("");
 document.head.append(el("style", { textContent: `${vars("dark")}` }));
 
 $("name").textContent = me.name;
+$("role").textContent = me.title;
+$("bio").textContent = me.about;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function setBannerPaused(paused) {
+  $("signal").src = "assets/pair-programming.svg" + (paused ? "#still" : "");
+  $("motion").textContent = paused ? "▶" : "Ⅱ";
+  $("motion").title = paused ? "Play animation" : "Pause animation";
+  $("motion").setAttribute("aria-label", $("motion").title);
+}
+if (reducedMotion.matches) setBannerPaused(true);
+reducedMotion.addEventListener("change", e => setBannerPaused(e.matches));
+$("motion").onclick = () => setBannerPaused(!$("signal").src.endsWith("#still"));
 $("github").href = $("handle").href = me.github;
 $("handle").textContent = me.github.split("/").pop();
 const icon = (name) => el("img",{src:"assets/"+name+".svg",alt:""});
