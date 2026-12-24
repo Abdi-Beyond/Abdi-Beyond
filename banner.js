@@ -13,7 +13,6 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = reduced.matches, active = 0, previous, elapsed = 0, last = 0;
   const shapes = [];
-  const cycle = [0,2,3,4,5,6,7,8,9,1,10,11];
 
   function sampleLogo(file) {
     grid.width = grid.height = 384;
@@ -96,7 +95,7 @@
     if(!paused && now-last>=55 && !document.hidden){
       elapsed+=Math.min(100,now-last);
       last=now;
-      if(elapsed>5500)choose(cycle[(cycle.indexOf(active)+1)%cycle.length]);
+      if(elapsed>5500)choose((active+1)%buttons.length);
       else paint();
     }
     if(!paused)requestAnimationFrame(tick);

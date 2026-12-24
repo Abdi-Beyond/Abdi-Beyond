@@ -79,21 +79,21 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; al
     <a id="github" aria-label="View GitHub profile"><img src="assets/github.svg" alt=""><span>GitHub ↗</span></a>
   </nav>
   <header id="profile">
-    <div class="intro">
-      <div class="location"><img src="assets/location.svg" alt=""><span id="place"></span></div>
-      <h1>Hi, I’m <span id="name"></span>.</h1>
-      <p id="role"></p>
-      <p id="bio"></p>
-      <div class="actions">
-        <a href="#skills">Explore skills <img src="assets/arrow-down.svg" alt=""></a>
-        <a id="contact"><img src="assets/mail.svg" alt="">Get in touch</a>
-      </div>
-    </div>
     <div class="visual">
       <canvas id="ascii" width="1440" height="828" aria-hidden="true"></canvas>
       <div class="terminal"><span aria-hidden="true">$</span><code id="command"></code></div>
       <a id="details"></a>
       <button id="motion" aria-label="Pause skill animation" title="Pause skill animation">Ⅱ</button>
+    </div>
+    <div class="intro">
+      <h1>Hi, I’m <span id="name"></span>.</h1>
+      <p id="role"></p>
+      <div class="location"><img src="assets/location.svg" alt=""><span id="place"></span></div>
+      <p id="bio"></p>
+      <div class="actions">
+        <a href="#skills">Explore skills <img src="assets/arrow-down.svg" alt=""></a>
+        <a id="contact"><img src="assets/mail.svg" alt="">Get in touch</a>
+      </div>
     </div>
   </header>
   <section class="technologies" aria-label="Choose a technology to animate"><div id="stack"></div></section>

@@ -11,20 +11,21 @@ nav{height:82px;border-bottom:1px solid var(--line);gap:36px;font-weight:550;fon
 .brand span{font:700 26px var(--mono);letter-spacing:-3px;color:var(--blue)}
 #github{gap:10px;padding:8px 15px;border:1px solid #39464f;border-radius:8px}
 #github img,.location img,.actions img,footer img{width:18px}
-header{display:grid;grid-template-columns:46% 54%;align-items:center;padding:24px 0 28px}
-.location{font:14px var(--mono);gap:7px;color:var(--soft)}
+header{text-align:center;padding:14px 0 36px}
+.location,.actions{justify-content:center}
+.location{margin-top:10px;font:14px var(--mono);gap:7px;color:var(--soft)}
 .location img{width:15px}
 header h1{font-size:clamp(54px,6.2vw,84px);margin:20px 0 10px;letter-spacing:-.065em;line-height:1.06}
 #name{color:var(--blue)}
 #role{font-size:clamp(21px,2.1vw,28px);letter-spacing:-.035em;color:var(--ink);font-weight:550}
-#bio{font-size:18px;line-height:1.65;margin:18px 0 28px;max-width:465px}
+#bio{font-size:18px;line-height:1.65;margin:14px auto 22px;max-width:620px}
 .actions{gap:14px}
 .actions a{border:1px solid #36444e;color:var(--ink);gap:10px;font-size:15px;font-weight:600;padding:12px 20px;border-radius:8px}
 .actions a:first-child{border-color:var(--blue);background:var(--blue);color:#061e19}
 .actions a:first-child img{filter:brightness(.2)}
 .actions a:first-child:hover{background:#94f4df}
 #contact:hover,#github:hover{border-color:var(--blue)}
-.visual{position:relative;text-align:center;min-width:0}
+.visual{position:relative;max-width:480px;margin:0 auto}
 #ascii{display:block;width:100%;height:auto;background:radial-gradient(ellipse,var(--glow),transparent 69%)}
 .terminal{font:15px/1.4 var(--mono);min-height:28px;color:#d4e3ea;overflow-wrap:anywhere}
 .terminal span{color:var(--blue);margin-right:8px}
@@ -49,7 +50,6 @@ footer{border-top:1px solid var(--line);padding-top:28px;margin-top:40px;color:v
 footer a{gap:8px}
 #email{margin-left:auto}
 @media(max-width:940px){
- header{padding:36px 0}
  #bio{font-size:16px}
  .actions a{padding:11px 13px;font-size:14px}
  .log .ref{display:none}
@@ -57,12 +57,9 @@ footer a{gap:8px}
 @media(max-width:800px){
  .wrap{padding-top:0}
  nav{height:66px;font-size:14px;gap:20px}
- header{display:block;padding:38px 0 22px}
- .intro{text-align:center}
- .location,.actions{justify-content:center}
+ header{padding:10px 0 26px}
  header h1{margin:14px 0 7px}
  #bio{margin:12px auto 20px}
- .visual{max-width:520px;margin:12px auto 0}
  #stack{display:grid;grid-template-columns:repeat(6,1fr);justify-items:center;gap:20px 8px;margin-bottom:30px}
  #email{margin:0}
 }
