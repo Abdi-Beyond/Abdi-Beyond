@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abdi | Go, DevOps &amp; System Design</title>
 <meta name="description" content="Backend and DevOps engineer working in Go and Rust on AWS. Explore an interactive payment pipeline and my skills graph.">
-<link rel="icon" href="assets/orbit.webp">
+<link rel="icon" href="assets/go.svg">
 <style>
 :root {
   color-scheme: light dark;
@@ -72,53 +72,31 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; al
 </head>
 <body>
 <div class="wrap">
-  <aside>
-    <div class="identity">
-      <img class="avatar" src="assets/orbit.webp" alt="Pixel art astronaut">
-      <div><strong id="name"></strong><a id="handle"></a></div>
-    </div>
-    <p id="bio"></p>
-    <a id="github" aria-label="View GitHub profile"><img src="assets/github.svg" alt="">View GitHub profile</a>
-    <div id="links"></div>
-    <section class="certificates">
-      <h3>Certifications</h3>
-      <a href="#saa"><img src="assets/verified.svg" alt="">AWS Solutions Architect<br>Associate</a>
-      <a href="#practitioner"><img src="assets/verified.svg" alt="">AWS Cloud Practitioner</a>
-    </section>
-  </aside>
-  <article>
-    <nav>
-      <a href="#profile"><img src="assets/book.svg" alt="">README.md</a>
-      <a href="#lab">System lab</a>
-      <a href="#skills">Skills graph</a>
-    </nav>
-    <header id="profile">
-      <section class="banner" aria-label="Interactive Go release">
-        <div id="launch"></div>
-        <div class="stages" role="group" aria-label="Release stages">
-          <button id="motion" aria-label="Pause animation">Ⅱ</button>
-        </div>
-        <p id="caption"></p>
-      </section>
-      <h1>Hi, I’m Abdi</h1>
-      <p class="role" id="role"></p>
-      <p class="specialties">Go <span>/</span> DevOps <span>/</span> System Design</p>
-    </header>
-    <section>
-      <h2 class="heading"><img src="assets/rocket.svg" alt="">About me</h2>
-      <div class="about">
-        <div>
-          <p>I’m a backend and DevOps engineer based in <strong>Addis Ababa</strong>. I write services in <strong>Go</strong> and <strong>Rust</strong> and run them on <strong>AWS</strong>.</p>
-          <p>I automate deployments with GitHub Actions, scale workers on Kubernetes and use Prometheus and Grafana to monitor payment services.</p>
-          <a class="try" href="#lab">Try the payment simulator <img src="assets/arrow-down.svg" alt=""></a>
-        </div>
-        <img src="assets/console.webp" alt="Astronaut coding at a terminal on the moon">
+  <nav>
+    <a href="#profile" class="brand"><span>&gt;_</span> Abdi</a>
+    <a href="#skills">Skills</a>
+    <a href="#lab">System lab</a>
+    <a id="github" aria-label="View GitHub profile"><img src="assets/github.svg" alt=""><span>GitHub ↗</span></a>
+  </nav>
+  <header id="profile">
+    <div class="intro">
+      <div class="location"><img src="assets/location.svg" alt=""><span id="place"></span></div>
+      <h1>Hi, I’m <span id="name"></span>.</h1>
+      <p id="role"></p>
+      <p id="bio"></p>
+      <div class="actions">
+        <a href="#skills">Explore skills <img src="assets/arrow-down.svg" alt=""></a>
+        <a id="contact"><img src="assets/mail.svg" alt="">Get in touch</a>
       </div>
-    </section>
-    <section>
-      <h2 class="heading"><img src="assets/stack.svg" alt="">Tech stack</h2>
-      <div id="stack"></div>
-    </section>
+    </div>
+    <div class="visual">
+      <canvas id="ascii" width="1440" height="828" aria-hidden="true"></canvas>
+      <div class="terminal"><span aria-hidden="true">$</span><code id="command"></code></div>
+      <a id="details"></a>
+      <button id="motion" aria-label="Pause skill animation" title="Pause skill animation">Ⅱ</button>
+    </div>
+  </header>
+  <section class="technologies" aria-label="Choose a technology to animate"><div id="stack"></div></section>
   <section id="lab" aria-label="Interactive system lab">
     <div class="labTitle">
       <div><small>INTERACTIVE SYSTEM LAB</small><h2>Payment pipeline</h2></div>
@@ -147,7 +125,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; al
     <div class="log" id="log"></div>
     <section id="show" aria-label="Selected skill" aria-live="polite"></section>
   </main>
-  </article>
+  <footer><a href="#saa"><img src="assets/verified.svg" alt="">AWS Solutions Architect Associate</a><a href="#practitioner">AWS Cloud Practitioner</a><a id="email"></a></footer>
   <noscript>This page needs JavaScript. The same skills are listed at <a href="https://github.com/Abdi-Beyond">github.com/Abdi-Beyond</a>.</noscript>
 </div>
 
@@ -174,15 +152,10 @@ document.head.append(el("style", { textContent: `${vars("dark")}` }));
 $("name").textContent = me.name;
 $("role").textContent = me.title;
 $("bio").textContent = me.about;
-$("github").href = $("handle").href = me.github;
-$("handle").textContent = me.github.split("/").pop();
-const icon = (name) => el("img",{src:"assets/"+name+".svg",alt:""});
-$("links").append(el("span", {},icon("location"),me.place),el("a", {href:"mailto:"+me.email},icon("mail"),me.email));
-for (const [logo,id] of me.stack) {
-  const title = find(id).name;
-  $("stack").append(el("a",{href:"#"+id,title},el("img",{src:"assets/"+logo+".svg",alt:title})));
-}
-
+$("place").textContent = me.place;
+$("github").href = me.github;
+$("contact").href = $("email").href = "mailto:" + me.email;
+$("email").textContent = me.email;
 function visible() {
   const q = state.query.toLowerCase();
   return BRANCHES
@@ -263,7 +236,7 @@ function select(id) {
 function jump(id) {
   if (!visible().some((b) => b.skills.some((s) => s.id === id))) { state.branch = null; state.query = ""; drawBranches(); drawLog(); }
   select(id);
-  document.querySelector(`#log button[data-id="${id}"]`).scrollIntoView({ block: "nearest" });
+  document.querySelector(`#log button[data-id="${id}"]`).scrollIntoView({ block: "center" });
 }
 function checkout(branch) {
   state.branch = branch;
@@ -307,6 +280,16 @@ $("log").addEventListener("keydown", (e) => {
   const next = all[all.indexOf(document.activeElement) + step];
   if (next) { next.focus(); select(next.dataset.id); }
 });
+// Reopen the current skill after scrolling back or dismissing the mobile sheet.
+document.addEventListener("click", event => {
+  const link = event.target.closest("a");
+  const id = location.hash.slice(1);
+  if (link && find(id) && link.getAttribute("href") === location.hash &&
+      !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    jump(id);
+  }
+});
 addEventListener("hashchange", () => { if (find(location.hash.slice(1))) jump(location.hash.slice(1)); });
 let width = innerWidth;
 addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; drawLog(); } });
@@ -317,8 +300,9 @@ drawLog();
 drawShow();
 if (find(state.skill) && location.hash.slice(1) === state.skill) jump(state.skill);
 </script>
+
+<script src="logo-paths.js"></script>
 <script src="banner.js"></script>
-<script src="launch.js"></script>
 <script src="lab.js"></script>
 </body>
 </html>

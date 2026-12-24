@@ -1,9 +1,7 @@
-# Profile design QA
+# ASCII skills animation
 
-**final result: passed**
+Verified the desktop introduction at 1280 pixels and the mobile stack at 390 pixels in Chromium. The animation uses characters to form technology logos. The selected logo has an example command and a link to the matching skill.
 
-Compared the supplied December 24 profile screenshot with Chromium renders at 828 × 1357, 1280 × 1500 and 390 × 1600. The desktop page retains the profile sidebar, centered introduction, illustrated biography and technology icons. On phones the sidebar becomes a compact contact row.
+All twelve technology buttons rendered characters in the canvas and updated the command. The pause control and the link from Docker to its graph entry worked. The standalone README image rendered locally. GitHub rendering was not tested.
 
-The first render exposed low contrast on desktop simulator controls and excess spacing on smaller screens. Removed duplicated responsive rules and confirmed the fixes in a second comparison.
-
-Local Chromium checks passed for image loading, all twelve stack links, both certification links, pod loss, queue recovery, traffic spike and reset. The README was regenerated locally. GitHub rendering was not tested.
+final result: passed
