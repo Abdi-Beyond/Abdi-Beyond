@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abdi: skills as a git graph</title>
-<meta name="description" content="Backend engineer working in Go and Rust, on AWS. Browse my skills as a git history.">
+<title>Abdi | Go, DevOps &amp; System Design</title>
+<meta name="description" content="Backend engineer working in Go and Rust, on AWS. Explore an interactive payment pipeline and my skills graph.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 2v12M4 5c0 4 8 1 8 6' fill='none' stroke='%23007a99' stroke-width='2'/%3E%3Ccircle cx='4' cy='3' r='2' fill='%23007a99'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23b03f12'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -12,9 +12,6 @@
   --bg: #f4f6f8; --panel: #ffffff; --ink: #1c2530; --soft: #56616e; --line: #d5dbe1; --trunk: #8a95a1; --hover: #e8edf1;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --row: 38px;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #12171d; --panel: #1a2129; --ink: #e6ebf0; --soft: #9ca8b4; --line: #2e3842; --trunk: #6f7b87; --hover: #212a33; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -71,15 +68,40 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; al
 }
 @media (max-width: 480px) { .log .ref { display: none; } }
 </style>
+<link rel="stylesheet" href="lab.css">
 </head>
 <body>
 <div class="wrap">
+  <nav>
+    <a class="brand" href="#"><svg width="33" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fa6024" d="M0 10 16 1 32 10 16 19ZM0 14l16 9 16-9v6l-16 9L0 20Z"/></svg>Abdi</a>
+    <a href="#lab">System lab</a><a href="#skills">Skills</a>
+    <a id="github">GitHub ↗</a>
+  </nav>
   <header>
-    <h1 id="name"></h1>
-    <p id="about"></p>
-    <div class="links" id="links"></div>
+    <svg id="terrain" viewBox="0 0 560 220" aria-hidden="true"></svg>
+    <div class="intro">
+      <h1>Hi, I’m <span id="name"></span><span class="orange">.</span></h1>
+      <p>I’m a backend engineer building distributed systems in <strong>Go</strong> and running them at scale on <strong>AWS</strong>.</p>
+      <div id="links"></div>
+    </div>
   </header>
-
+  <section id="lab" aria-label="Interactive system lab">
+    <div class="labTitle">
+      <div><small>01 / INTERACTIVE SYSTEM LAB</small><h2>Payment pipeline</h2></div>
+      <span id="health" role="status"></span>
+    </div>
+    <div id="diagram" aria-label="Payment flow, select a component for design notes"></div>
+    <div class="controls">
+      <label for="load">Traffic <output id="rate" for="load"></output></label>
+      <input type="range" id="load" min="100" max="10000" step="100" value="2400">
+      <button id="spike"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg>Spike traffic</button>
+      <button id="kill"><svg viewBox="0 0 24 24"><path d="M12 3 3 8v9l9 5 9-5V8ZM3 8l9 5 9-5M12 13v9"/></svg>Kill pod</button>
+      <button id="reset" title="Reset simulation" aria-label="Reset simulation"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
+    </div>
+    <div class="console"><b aria-hidden="true">❯</b><span id="event"></span><span>SIMULATION</span></div>
+    <div id="notes" hidden><button aria-label="Close design notes">×</button><strong></strong><p></p><a></a></div>
+  </section>
+  <section id="skills"><small>02 / SKILLS</small><h2>Skills as a Git graph</h2></section>
   <form class="prompt" id="form">
     <span aria-hidden="true">$</span>
     <input id="cmd" aria-label="Search skills or type a git command" placeholder="Search, or try: git show stripe" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -114,10 +136,9 @@ const tint = (node, id) => { node.classList.add("b-" + id); return node; };
 const vars = (key) => BRANCHES.map((b) => `.b-${b.id}{--c:${b[key]}}`).join("");
 document.head.append(el("style", { textContent: `${vars("light")}@media (prefers-color-scheme:dark){${vars("dark")}}` }));
 
-$("name").textContent = `Hi, I'm ${me.name}`;
-$("about").textContent = `${me.title}. ${me.about}`;
-$("links").append(el("a", { href: me.github, textContent: "GitHub" }), el("a", { href: "mailto:" + me.email, textContent: me.email }), el("span", { textContent: me.place }));
-
+$("name").textContent = me.name;
+$("github").href = me.github;
+$("links").append(el("a", { href: "mailto:" + me.email, textContent: me.email }), el("span", { textContent: me.place }));
 function visible() {
   const q = state.query.toLowerCase();
   return BRANCHES
@@ -250,6 +271,8 @@ if (find(location.hash.slice(1))) { state.skill = location.hash.slice(1); docume
 drawBranches();
 drawLog();
 drawShow();
+if (find(state.skill) && location.hash.slice(1) === state.skill) jump(state.skill);
 </script>
+<script src="lab.js"></script>
 </body>
 </html>

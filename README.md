@@ -6,7 +6,9 @@
 
 I build APIs, payment systems and search, and I handle the infrastructure they run on.
 
-**[Explore my skills interactively](https://abdi-beyond.github.io/Abdi-Beyond/)**
+**[Try my payment pipeline simulator](https://abdi-beyond.github.io/Abdi-Beyond/#lab)** · [Explore my skills](https://abdi-beyond.github.io/Abdi-Beyond/#skills)
+
+Spike traffic or take a worker pod offline to see how Go workers, SQS and Kubernetes handle the backlog. All metrics are simulated.
 
 ## Skills
 

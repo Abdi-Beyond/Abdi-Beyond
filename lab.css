@@ -1,0 +1,103 @@
+:root{color-scheme:light;--bg:#faf9f5;--ink:#20211f;--soft:#62635f;--line:#d9dad2;--hover:#efeee8;--orange:#f65b1b}
+.wrap{max-width:1160px;padding-top:0}
+nav,.brand,#links,.labTitle,.controls,.controls button,.console,#health{display:flex;align-items:center}
+nav{height:78px;gap:32px;border-bottom:1px solid var(--line);font-size:14px;font-weight:550}
+nav a,#links a{text-decoration:none}
+nav a:hover,#links a:hover{color:#bc410d}
+.brand{gap:10px;font-size:25px;letter-spacing:-1px;font-weight:750;margin-right:auto}
+#github{border:1px solid #babbb4;border-radius:8px;padding:7px 14px}
+header{position:relative;padding:48px 0 50px}
+.intro{position:relative;width:50%}
+header h1{font-size:clamp(48px,5vw,72px);letter-spacing:-.065em;line-height:1.1;margin-bottom:15px}
+.orange{color:var(--orange)}
+header p{font-size:clamp(17px,1.6vw,21px);letter-spacing:-.02em;color:#52534f;max-width:470px}
+header strong{color:var(--ink)}
+#links{margin-top:20px;font:13px var(--mono);gap:18px;color:var(--soft)}
+#links a:before{content:'✉';font-size:17px;margin-right:7px}
+#links span:before{content:'◎';font-size:17px;margin-right:7px}
+#terrain{position:absolute;right:0;width:51%;top:50%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent,#000 20% 86%,transparent),linear-gradient(transparent 0%,black 15% 80%,transparent);mask-composite:intersect}
+#lab{border:1px solid #cecec6;background:#fffefa;border-radius:18px;overflow:hidden;box-shadow:0 4px 12px #28281206;scroll-margin-top:24px}
+.labTitle{padding:22px 30px;justify-content:space-between}
+small{color:#bb410e;font:600 12px var(--mono);letter-spacing:.09em}
+h2{margin:4px 0 0;font-size:29px;letter-spacing:-.045em;line-height:1.2}
+#health{font:13px var(--mono);gap:9px;color:#197449;border:1px solid #bbdfc9;background:#eff9f0;padding:6px 12px;border-radius:30px}
+#health:before{content:'';width:7px;height:7px;border-radius:100%;background:currentColor}
+#health.warn{color:#ae400d;background:#fff1e6;border-color:#f1b68f}
+#diagram{display:grid;grid-template-columns:repeat(5,1fr);background:radial-gradient(#dadad3 .85px,transparent 1px) center/16px 16px,#f8f8f4;border-block:1px solid var(--line);padding:36px 18px 32px}
+button{cursor:pointer;color:inherit}
+.service{background:none;border:0;position:relative;font:16px system-ui;padding:0}
+.service svg{display:block;width:108px;margin:0 auto 14px;transition:transform .2s;filter:drop-shadow(0 6px 1px #23262016)}
+.service:hover svg,.service[aria-expanded=true] svg{transform:translateY(-5px)}
+.service:hover strong,.service[aria-expanded=true] strong{color:#b7400d;text-decoration:underline}
+.service span{display:block;font:13px var(--mono);margin-top:5px;color:var(--soft)}
+.service:not(:last-child):before,.service:not(:last-child):after{content:'';position:absolute;top:53px;left:calc(50% + 50px);width:calc(100% - 100px);border-top:2px dashed #8c8c83}
+.service:not(:last-child):after{border:0;width:9px;height:9px;margin-top:-4px;background:var(--orange);border-radius:50%;animation:flow var(--speed) linear infinite}
+@keyframes flow{to{left:calc(150% - 59px)}}
+.controls{gap:12px;padding:22px 30px;font-weight:600;font-size:14px}
+output{color:#bd410b;font:600 14px var(--mono);margin-left:8px;display:inline-block;min-width:96px}
+#load{flex:1;min-width:0;margin:0 24px 0 0;accent-color:var(--orange);cursor:pointer}
+.controls button{font:inherit;border-radius:8px;border:1px solid #d1d1ca;background:#fffefa;height:42px;padding:0 16px;gap:8px;justify-content:center}
+.controls svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#spike{background:#232421;color:white;border-color:#232421}
+#spike svg{stroke:#ff763f}
+#reset{padding:0;width:42px}
+.controls button:hover,#spike:hover{border-color:var(--orange)}
+button:disabled{opacity:.45;cursor:default}
+.console{background:#f4f3ee;padding:14px 30px;border-top:1px solid var(--line);gap:12px;font:13px/1.5 var(--mono);color:#51524b}
+.console b{color:var(--orange)}
+.console span:last-child{margin-left:auto;font-size:11px;letter-spacing:.1em}
+#notes{padding:22px 30px;border-top:1px solid var(--line)}
+#notes button{float:right;border:none;background:none;font-size:22px}
+#notes p{margin:6px 0;color:var(--soft);max-width:75ch}
+#skills{margin-top:52px;scroll-margin-top:24px}
+@media(max-width:850px){
+.controls{flex-wrap:wrap}
+#load{min-width:calc(100% - 210px);margin:0}
+.service{font-size:14px}
+.service span{font-size:11px}
+}
+@media(max-width:680px){
+nav{height:64px;font-size:12px;gap:14px}
+.brand{font-size:20px;gap:5px}
+.brand svg{width:24px}
+#github{padding:5px}
+header{padding:32px 0}
+.intro{width:100%}
+header h1{font-size:40px}
+#terrain{top:44px;width:40%;right:-10px}
+#links{font-size:11px;gap:10px}
+.labTitle,.controls,#notes{padding:16px}
+small{font-size:10px}
+h2{font-size:21px}
+#health{font-size:10px;padding:5px 7px;gap:5px}
+#diagram{grid-template-columns:1fr;padding:12px 20px;gap:18px}
+.service{display:flex;align-items:center;gap:14px;text-align:left}
+.service svg{width:58px;margin:0}
+.service span{margin:0 0 0 auto}
+.service:not(:last-child):before{top:100%;left:28px;height:18px;border:0;border-left:2px dashed #888;width:0}
+.service:not(:last-child):after{top:100%;left:25px;width:8px;height:8px;animation-name:down}
+@keyframes down{to{top:calc(100% + 18px)}}
+.controls{gap:8px;font-size:12px}
+.controls button{padding:0 8px;gap:5px;flex:auto}
+#reset{flex:none;width:36px}
+.console{font-size:11px;padding:10px 16px;min-height:66px}
+.console span:last-child{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.service:not(:last-child):after{animation:none}.service svg{transition:none}}
+@media(max-width:365px){
+  header h1{font-size:33px}
+  #terrain{width:36%}
+  nav{gap:9px}
+  .service{gap:8px;font-size:13px}
+  #diagram{padding-inline:12px}
+}
+@media(prefers-color-scheme:dark){
+  :root{color-scheme:dark;--bg:#181917;--ink:#f9f8f4;--soft:#bcbeb7;--line:#42443e;--hover:#32342f;--panel:#232420}
+  header p,.service span,.console{color:var(--soft)}
+  #terrain path{fill:var(--bg);stroke:#d4d4ca}
+  #lab,.controls button{background:var(--panel);border-color:var(--line)}
+  #diagram{background:radial-gradient(#43453f .85px,transparent 1px) center/16px 16px,#1c1d1a}
+  .console{background:#1c1d1a}
+  small,output,.service:hover strong,.service[aria-expanded=true] strong,nav a:hover,#links a:hover{color:#ff854d}
+  #spike{background:#f8f8f4;color:#20211f}
+}
