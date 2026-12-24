@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdi: skills as a git graph</title>
+<meta name="description" content="Backend engineer working in Go and Rust, on AWS. Browse my skills as a git history.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 2v12M4 5c0 4 8 1 8 6' fill='none' stroke='%23007a99' stroke-width='2'/%3E%3Ccircle cx='4' cy='3' r='2' fill='%23007a99'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23b03f12'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f4f6f8; --panel: #ffffff; --ink: #1c2530; --soft: #56616e; --line: #d5dbe1; --trunk: #8a95a1; --hover: #e8edf1;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --row: 38px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #12171d; --panel: #1a2129; --ink: #e6ebf0; --soft: #9ca8b4; --line: #2e3842; --trunk: #6f7b87; --hover: #212a33; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 64px; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--c, var(--ink)); outline-offset: 2px; }
+
+header h1 { margin: 0 0 4px; font-size: 2rem; line-height: 1.2; letter-spacing: -.02em; }
+header p { margin: 0; color: var(--soft); max-width: 60ch; }
+header .links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+
+.prompt { display: flex; align-items: center; gap: 10px; margin: 28px 0 12px; padding: 0 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; font-family: var(--mono); }
+.prompt:focus-within { border-color: var(--ink); }
+.prompt span { color: var(--soft); }
+.prompt input { flex: 1; min-width: 0; padding: 12px 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; }
+.branches { display: flex; flex-wrap: wrap; gap: 8px; }
+.branches button, .with button { padding: 5px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--c, var(--ink)); font: inherit; font-size: .9rem; cursor: pointer; }
+.branches button:hover, .with button:hover { border-color: currentColor; }
+.branches button[aria-pressed=true] { background: var(--c, var(--ink)); border-color: transparent; color: var(--bg); }
+#status { min-height: 1.5em; margin: 12px 0; color: var(--soft); font-size: .9rem; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; }
+.log { position: relative; }
+.log svg { position: absolute; inset: 0 auto auto 0; pointer-events: none; }
+.log path { fill: none; stroke: var(--c, var(--trunk)); stroke-width: 2.5; }
+.log circle { fill: var(--c, var(--trunk)); stroke: var(--bg); stroke-width: 2; }
+.log circle.on { stroke: var(--c); fill: var(--bg); stroke-width: 3; }
+.log ol { list-style: none; margin: 0; padding: 0; }
+.log li { height: var(--row); display: flex; align-items: center; padding-left: var(--graph); }
+.log li.plain { color: var(--soft); font-family: var(--mono); font-size: .85rem; }
+.log li button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.log li button:hover, .log li button.linked { background: var(--hover); }
+.log li button[aria-current=true] { background: var(--c); color: var(--bg); }
+.log li button > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log .ref { flex: none; color: var(--c); font-size: .82rem; font-weight: 600; }
+.log button[aria-current=true] .ref { color: inherit; }
+
+#show { position: sticky; top: 24px; padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+#show .area { color: var(--c); font-size: .9rem; font-weight: 600; }
+#show h2 { margin: 2px 0 8px; font-size: 1.35rem; line-height: 1.25; }
+#show h3 { margin: 18px 0 8px; font-size: .9rem; }
+#show p { margin: 0; }
+.close { display: none; float: right; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: none; color: inherit; font: inherit; font-size: .85rem; }
+#show ul { margin: 0; padding-left: 18px; }
+.with { display: flex; flex-wrap: wrap; gap: 6px; }
+
+@media (max-width: 800px) {
+  .wrap { padding: 24px 16px 48px; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  /* A bottom sheet, shown only once a skill is picked, so it never hides the graph on arrival. */
+  body:not(.picked) #show { display: none; }
+  .close { display: block; }
+  #show { position: sticky; top: auto; bottom: 8px; max-height: 44vh; overflow: auto; padding: 16px; box-shadow: 0 -4px 20px rgb(0 0 0 / .18); }
+}
+@media (max-width: 480px) { .log .ref { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="name"></h1>
+    <p id="about"></p>
+    <div class="links" id="links"></div>
+  </header>
+
+  <form class="prompt" id="form">
+    <span aria-hidden="true">$</span>
+    <input id="cmd" aria-label="Search skills or type a git command" placeholder="Search, or try: git show stripe" autocomplete="off" autocapitalize="off" spellcheck="false">
+  </form>
+  <div class="branches" id="branches" role="group" aria-label="Branches"></div>
+  <p id="status" role="status"></p>
+
+  <main>
+    <div class="log" id="log"></div>
+    <section id="show" aria-label="Selected skill" aria-live="polite"></section>
+  </main>
+  <noscript>This page needs JavaScript. The same skills are listed at <a href="https://github.com/Abdi-Beyond">github.com/Abdi-Beyond</a>.</noscript>
+</div>
+
+<script src="skills.js"></script>
+<script src="graph.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const me = PROFILE;
+const skills = BRANCHES.flatMap((b) => b.skills.map((s) => ({ ...s, branch: b })));
+const find = (id) => skills.find((s) => s.id === id);
+const state = { branch: null, query: "", skill: "golang" };
+
+// Element helper: text is always set as text, never parsed as HTML.
+function el(tag, props = {}, ...kids) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...kids);
+  return node;
+}
+const tint = (node, id) => { node.classList.add("b-" + id); return node; };
+
+const vars = (key) => BRANCHES.map((b) => `.b-${b.id}{--c:${b[key]}}`).join("");
+document.head.append(el("style", { textContent: `${vars("light")}@media (prefers-color-scheme:dark){${vars("dark")}}` }));
+
+$("name").textContent = `Hi, I'm ${me.name}`;
+$("about").textContent = `${me.title}. ${me.about}`;
+$("links").append(el("a", { href: me.github, textContent: "GitHub" }), el("a", { href: "mailto:" + me.email, textContent: me.email }), el("span", { textContent: me.place }));
+
+function visible() {
+  const q = state.query.toLowerCase();
+  return BRANCHES
+    .filter((b) => !state.branch || b.id === state.branch)
+    .map((b) => ({ ...b, skills: b.skills.filter((s) => `${s.name} ${s.id} ${s.note} ${b.name}`.toLowerCase().includes(q)) }))
+    .filter((b) => b.skills.length);
+}
+
+function drawBranches() {
+  const button = (id, label) => {
+    const b = el("button", { type: "button", textContent: label, onclick: () => checkout(id) });
+    b.setAttribute("aria-pressed", String(state.branch === id));
+    return id ? tint(b, id) : b;
+  };
+  $("branches").replaceChildren(button(null, "main (all)"), ...BRANCHES.map((b) => button(b.id, b.name)));
+}
+
+function drawLog() {
+  const shown = visible();
+  const count = shown.reduce((n, b) => n + b.skills.length, 0);
+  $("status").textContent = count ? `${count} of ${skills.length} commits` : "No skills match. Clear the search to see them all.";
+  if (!count) return $("log").replaceChildren();
+
+  const g = layoutGraph(shown, { row: 38, lane: innerWidth < 480 ? 13 : 20, pad: 12 });
+  const cls = (id) => (id ? `class="b-${id}"` : "");
+  const svg = `<svg width="${g.width}" height="${g.height}" aria-hidden="true"><path d="${g.trunk}"/>` +
+    g.paths.map((p) => `<path ${cls(p.branch)} d="${p.d}"/>`).join("") +
+    g.nodes.map((n) => `<circle ${cls(n.branch)} data-id="${n.id ?? ""}" cx="${n.x}" cy="${n.y}" r="${n.id ? 6 : 8}"/>`).join("") +
+    `<circle cx="${g.root.x}" cy="${g.root.y}" r="6"/></svg>`;
+
+  const list = el("ol");
+  list.append(el("li", { className: "plain", textContent: "HEAD, main" }));
+  for (const b of shown) b.skills.forEach((s, i) => {
+    const btn = tint(el("button", { type: "button", onclick: () => select(s.id) }, el("span", { textContent: s.name })), b.id);
+    btn.dataset.id = s.id;
+    if (i === 0) btn.append(el("span", { className: "ref", textContent: b.name }));
+    list.append(el("li", {}, btn));
+  });
+  list.append(el("li", { className: "plain", textContent: "initial commit" }));
+
+  $("log").style.setProperty("--graph", g.width + "px");
+  $("log").innerHTML = svg;
+  $("log").append(list);
+  mark();
+}
+
+function mark() {
+  const linked = find(state.skill).with ?? [];
+  document.querySelectorAll("#log button").forEach((b) => {
+    if (b.dataset.id === state.skill) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    b.classList.toggle("linked", linked.includes(b.dataset.id));
+  });
+  document.querySelectorAll("#log circle").forEach((c) => c.classList.toggle("on", c.dataset.id === state.skill));
+}
+
+function drawShow() {
+  const s = find(state.skill);
+  $("show").className = "b-" + s.branch.id;
+  const parts = [el("div", { className: "area", textContent: s.branch.name }), el("h2", { textContent: s.name }), el("p", { textContent: s.note })];
+  if (s.with?.length) parts.push(el("h3", { textContent: "Used with" }), el("div", { className: "with" }, ...s.with.map((id) => {
+    const o = find(id);
+    return tint(el("button", { type: "button", textContent: o.name, onclick: () => jump(id) }), o.branch.id);
+  })));
+  if (s.code?.length) parts.push(el("h3", { textContent: s.branch.links ?? "Code" }), el("ul", {}, ...s.code.map(([t, url]) => el("li", {}, el("a", { href: url, textContent: t })))));
+  const close = el("button", { type: "button", className: "close", textContent: "Close", onclick: () => document.body.classList.remove("picked") });
+  $("show").replaceChildren(close, ...parts);
+}
+
+function select(id) {
+  state.skill = id;
+  document.body.classList.add("picked");
+  $("cmd").value = "git show " + id;
+  history.replaceState(null, "", "#" + id);
+  mark();
+  drawShow();
+}
+// Like select, but first clears any filter that hides the skill.
+function jump(id) {
+  if (!visible().some((b) => b.skills.some((s) => s.id === id))) { state.branch = null; state.query = ""; drawBranches(); drawLog(); }
+  select(id);
+  document.querySelector(`#log button[data-id="${id}"]`).scrollIntoView({ block: "nearest" });
+}
+function checkout(branch) {
+  state.branch = branch;
+  state.query = "";
+  $("cmd").value = "git checkout " + (branch ?? "main");
+  drawBranches();
+  drawLog();
+}
+function search(text) { state.query = text.trim(); drawLog(); }
+
+function run(line) {
+  const [, verb, rest = ""] = line.trim().match(/^git\s+(\S+)\s*(.*)$/i) ?? [];
+  const arg = rest.trim().toLowerCase();
+  if (verb === "show") {
+    const s = find(arg) ?? skills.find((k) => arg && k.name.toLowerCase().includes(arg));
+    if (s) return jump(s.id);
+    $("status").textContent = arg ? `No skill called "${arg}".` : "Name a skill, for example: git show stripe";
+  } else if (verb === "checkout" || verb === "switch") {
+    if (arg === "main") return checkout(null);
+    if (BRANCHES.some((b) => b.id === arg)) return checkout(arg);
+    $("status").textContent = `Branches: main, ${BRANCHES.map((b) => b.id).join(", ")}`;
+  } else if (verb === "log") {
+    state.branch = null;
+    drawBranches();
+    search(arg.replace(/^--grep[= ]?/, "").replace(/["']/g, ""));
+  } else {
+    $("status").textContent = "Try: git log, git checkout aws, or git show stripe";
+  }
+}
+
+const isGit = (text) => /^\s*git(\s|$)/i.test(text);
+$("cmd").addEventListener("input", (e) => { if (!isGit(e.target.value)) search(e.target.value); });
+$("cmd").addEventListener("focus", (e) => e.target.select());
+$("form").addEventListener("submit", (e) => { e.preventDefault(); if (isGit($("cmd").value)) run($("cmd").value); });
+
+$("log").addEventListener("keydown", (e) => {
+  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  const all = [...document.querySelectorAll("#log button")];
+  const next = all[all.indexOf(document.activeElement) + step];
+  if (next) { next.focus(); select(next.dataset.id); }
+});
+addEventListener("hashchange", () => { if (find(location.hash.slice(1))) jump(location.hash.slice(1)); });
+let width = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; drawLog(); } });
+
+if (find(location.hash.slice(1))) { state.skill = location.hash.slice(1); document.body.classList.add("picked"); }
+drawBranches();
+drawLog();
+drawShow();
+</script>
+</body>
+</html>

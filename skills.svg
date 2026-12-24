@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1300" viewBox="0 0 720 1300" role="img" aria-label="Skills drawn as a git graph with 7 branches">
+<style>
+svg{--ink:#1c2530;--soft:#5b6673;--line:#8a95a1;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.go{--c:#007a99}.rust{--c:#b03f12}.aws{--c:#946200}.devops{--c:#28713a}.data{--c:#6d48b0}.web{--c:#b02f6b}.certs{--c:#3f5bb8}
+@media (prefers-color-scheme:dark){svg{--ink:#e6ebf0;--soft:#9aa6b2;--line:#6f7b87}.go{--c:#4cc3e0}.rust{--c:#f0885a}.aws{--c:#e8b04a}.devops{--c:#6fce86}.data{--c:#b79af0}.web{--c:#f088b6}.certs{--c:#93abf7}}
+path{fill:none;stroke:var(--c,var(--line));stroke-width:2}
+circle{fill:var(--c,var(--line))}
+text{fill:var(--ink)}.ref{fill:var(--c);font-weight:700}.soft{fill:var(--soft)}
+</style>
+<path d="M16 13L16 1287"/>
+<path class="go" d="M16 13C16 28.6 36 23.4 36 39L36 247C36 262.6 16 257.4 16 273"/>
+<path class="rust" d="M16 13C16 28.6 56 23.4 56 39L56 351C56 366.6 16 361.4 16 377"/>
+<path class="aws" d="M16 13C16 28.6 76 23.4 76 39L76 663C76 678.6 16 673.4 16 689"/>
+<path class="devops" d="M16 13C16 28.6 96 23.4 96 39L96 897C96 912.6 16 907.4 16 923"/>
+<path class="data" d="M16 13C16 28.6 116 23.4 116 39L116 1053C116 1068.6 16 1063.4 16 1079"/>
+<path class="web" d="M16 13C16 28.6 136 23.4 136 39L136 1131C136 1146.6 16 1141.4 16 1157"/>
+<path class="certs" d="M16 13C16 28.6 156 23.4 156 39L156 1261C156 1276.6 16 1271.4 16 1287"/>
+<circle cx="16" cy="13" r="6"/>
+<circle class="go" cx="36" cy="39" r="4.5"/>
+<circle class="go" cx="36" cy="65" r="4.5"/>
+<circle class="go" cx="36" cy="91" r="4.5"/>
+<circle class="go" cx="36" cy="117" r="4.5"/>
+<circle class="go" cx="36" cy="143" r="4.5"/>
+<circle class="go" cx="36" cy="169" r="4.5"/>
+<circle class="go" cx="36" cy="195" r="4.5"/>
+<circle class="go" cx="36" cy="221" r="4.5"/>
+<circle class="go" cx="36" cy="247" r="4.5"/>
+<circle class="rust" cx="56" cy="273" r="4.5"/>
+<circle class="rust" cx="56" cy="299" r="4.5"/>
+<circle class="rust" cx="56" cy="325" r="4.5"/>
+<circle class="rust" cx="56" cy="351" r="4.5"/>
+<circle class="aws" cx="76" cy="377" r="4.5"/>
+<circle class="aws" cx="76" cy="403" r="4.5"/>
+<circle class="aws" cx="76" cy="429" r="4.5"/>
+<circle class="aws" cx="76" cy="455" r="4.5"/>
+<circle class="aws" cx="76" cy="481" r="4.5"/>
+<circle class="aws" cx="76" cy="507" r="4.5"/>
+<circle class="aws" cx="76" cy="533" r="4.5"/>
+<circle class="aws" cx="76" cy="559" r="4.5"/>
+<circle class="aws" cx="76" cy="585" r="4.5"/>
+<circle class="aws" cx="76" cy="611" r="4.5"/>
+<circle class="aws" cx="76" cy="637" r="4.5"/>
+<circle class="aws" cx="76" cy="663" r="4.5"/>
+<circle class="devops" cx="96" cy="689" r="4.5"/>
+<circle class="devops" cx="96" cy="715" r="4.5"/>
+<circle class="devops" cx="96" cy="741" r="4.5"/>
+<circle class="devops" cx="96" cy="767" r="4.5"/>
+<circle class="devops" cx="96" cy="793" r="4.5"/>
+<circle class="devops" cx="96" cy="819" r="4.5"/>
+<circle class="devops" cx="96" cy="845" r="4.5"/>
+<circle class="devops" cx="96" cy="871" r="4.5"/>
+<circle class="devops" cx="96" cy="897" r="4.5"/>
+<circle class="data" cx="116" cy="923" r="4.5"/>
+<circle class="data" cx="116" cy="949" r="4.5"/>
+<circle class="data" cx="116" cy="975" r="4.5"/>
+<circle class="data" cx="116" cy="1001" r="4.5"/>
+<circle class="data" cx="116" cy="1027" r="4.5"/>
+<circle class="data" cx="116" cy="1053" r="4.5"/>
+<circle class="web" cx="136" cy="1079" r="4.5"/>
+<circle class="web" cx="136" cy="1105" r="4.5"/>
+<circle class="web" cx="136" cy="1131" r="4.5"/>
+<circle class="certs" cx="156" cy="1157" r="4.5"/>
+<circle class="certs" cx="156" cy="1183" r="4.5"/>
+<circle class="certs" cx="156" cy="1209" r="4.5"/>
+<circle class="certs" cx="156" cy="1235" r="4.5"/>
+<circle class="certs" cx="156" cy="1261" r="4.5"/>
+<circle cx="16" cy="1287" r="4.5"/>
+<text x="184" y="17" font-weight="700">HEAD, main</text>
+<text x="184" y="43">Go</text><text class="ref go" x="704" y="43" text-anchor="end">Backend in Go</text>
+<text x="184" y="69">REST APIs and microservices</text>
+<text x="184" y="95">Gin</text>
+<text x="184" y="121">gRPC and Protocol Buffers</text>
+<text x="184" y="147">Stripe payments</text>
+<text x="184" y="173">Webhooks</text>
+<text x="184" y="199">Kafka</text>
+<text x="184" y="225">Bleve search</text>
+<text x="184" y="251">Bank integrations</text>
+<text x="184" y="277">Rust and Tokio</text><text class="ref rust" x="704" y="277" text-anchor="end">Rust services</text>
+<text x="184" y="303">Axum</text>
+<text x="184" y="329">Reqwest</text>
+<text x="184" y="355">Auth middleware</text>
+<text x="184" y="381">DynamoDB</text><text class="ref aws" x="704" y="381" text-anchor="end">AWS</text>
+<text x="184" y="407">SQS and SNS</text>
+<text x="184" y="433">EventBridge</text>
+<text x="184" y="459">Lambda</text>
+<text x="184" y="485">API Gateway</text>
+<text x="184" y="511">S3</text>
+<text x="184" y="537">Cognito and IAM</text>
+<text x="184" y="563">SES</text>
+<text x="184" y="589">RDS</text>
+<text x="184" y="615">EC2</text>
+<text x="184" y="641">Amplify</text>
+<text x="184" y="667">CloudWatch</text>
+<text x="184" y="693">Docker</text><text class="ref devops" x="704" y="693" text-anchor="end">DevOps and monitoring</text>
+<text x="184" y="719">Kubernetes</text>
+<text x="184" y="745">Jenkins</text>
+<text x="184" y="771">GitHub Actions</text>
+<text x="184" y="797">Kong API Gateway</text>
+<text x="184" y="823">Lua</text>
+<text x="184" y="849">NGINX</text>
+<text x="184" y="875">Prometheus, Grafana and Loki</text>
+<text x="184" y="901">Fluent Bit</text>
+<text x="184" y="927">SQL</text><text class="ref data" x="704" y="927" text-anchor="end">Data, AI and scripting</text>
+<text x="184" y="953">Airbyte</text>
+<text x="184" y="979">Sling CLI</text>
+<text x="184" y="1005">dbt</text>
+<text x="184" y="1031">LLM integrations</text>
+<text x="184" y="1057">Python and Bash</text>
+<text x="184" y="1083">TypeScript</text><text class="ref web" x="704" y="1083" text-anchor="end">TypeScript and JavaScript</text>
+<text x="184" y="1109">React and Tailwind CSS</text>
+<text x="184" y="1135">JavaScript</text>
+<text x="184" y="1161">AWS Solutions Architect, Associate</text><text class="ref certs" x="704" y="1161" text-anchor="end">Certifications</text>
+<text x="184" y="1187">AWS Cloud Practitioner</text>
+<text x="184" y="1213">ALX programs</text>
+<text x="184" y="1239">DevOps with Docker</text>
+<text x="184" y="1265">Full Stack JavaScript Developer</text>
+<text class="soft" x="184" y="1291">initial commit</text>
+</svg>
