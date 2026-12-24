@@ -26,8 +26,7 @@ nav a:first-child{margin-right:auto}
 nav a:not(:first-child){color:var(--soft)}
 nav a:hover,.certificates a:hover,#handle:hover{color:var(--blue)}
 header{text-align:center}
-.signal,.about>img,.avatar{mix-blend-mode:screen}
-.signal{width:100%;display:block}
+.about>img,.avatar{mix-blend-mode:screen}
 header h1,.heading{border-bottom:1px solid var(--line);padding-bottom:12px}
 header h1{margin:18px 0 14px;font-size:36px;letter-spacing:-.035em}
 header p{max-width:none;color:var(--ink)}
@@ -174,8 +173,19 @@ h2{font-size:21px}
  #diagram{padding-inline:10px}
  .console span:last-child{font-size:8px}
 }
-.banner{position:relative}
-.signal{height:auto}
-#motion{position:absolute;right:0;top:0;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--soft)}
-#motion:hover{color:var(--blue);border-color:currentColor}
-@media(prefers-reduced-motion:reduce){#motion{display:none}}
+.banner{overflow:hidden;border-radius:10px;background:#0e1626;border:1px solid #233149}
+#launch svg{display:block;width:100%;height:auto}
+.stages{display:flex;align-items:center;gap:4px;padding:10px 14px 4px}
+.stages button{flex:1;border:0;border-radius:6px;color:#aebdd4;background:none;min-height:36px;font:600 14px var(--mono)}
+.stages button:hover{color:white;background:#1c2c44}
+.stages [aria-pressed=true]{background:#183751;color:#83ddff}
+.stages span{font-weight:400;font-size:12px;opacity:.75;margin-right:8px}
+#motion{flex:0 0 36px;color:#d4e3f7;border:1px solid #37435a;border-radius:50%;margin-left:10px}
+#caption{color:#bbccdf;font:14px/1.5 var(--mono);padding:7px 6px 14px}
+@media(max-width:600px){
+ .stages{gap:2px;padding:8px 4px 0}
+ .stages span{display:none}
+ .stages button{font-size:12px;padding:0 3px}
+ #motion{margin-left:0;flex-basis:32px;min-height:32px}
+ #caption{font-size:11px;min-height:44px;padding:9px 2px}
+}

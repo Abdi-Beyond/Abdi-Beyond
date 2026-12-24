@@ -93,10 +93,13 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; al
       <a href="#skills">Skills graph</a>
     </nav>
     <header id="profile">
-      <div class="banner">
-      <img class="signal" id="signal" width="1600" height="572" src="assets/pair-programming.svg" alt="Abdi and AI pair programming in Go, adding a request timeout and testing the change">
-      <button id="motion" aria-label="Pause animation" title="Pause animation">Ⅱ</button>
-      </div>
+      <section class="banner" aria-label="Interactive Go release">
+        <div id="launch"></div>
+        <div class="stages" role="group" aria-label="Release stages">
+          <button id="motion" aria-label="Pause animation">Ⅱ</button>
+        </div>
+        <p id="caption"></p>
+      </section>
       <h1>Hi, I’m Abdi</h1>
       <p class="role" id="role"></p>
       <p class="specialties">Go <span>/</span> DevOps <span>/</span> System Design</p>
@@ -171,16 +174,6 @@ document.head.append(el("style", { textContent: `${vars("dark")}` }));
 $("name").textContent = me.name;
 $("role").textContent = me.title;
 $("bio").textContent = me.about;
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-function setBannerPaused(paused) {
-  $("signal").src = "assets/pair-programming.svg" + (paused ? "#still" : "");
-  $("motion").textContent = paused ? "▶" : "Ⅱ";
-  $("motion").title = paused ? "Play animation" : "Pause animation";
-  $("motion").setAttribute("aria-label", $("motion").title);
-}
-if (reducedMotion.matches) setBannerPaused(true);
-reducedMotion.addEventListener("change", e => setBannerPaused(e.matches));
-$("motion").onclick = () => setBannerPaused(!$("signal").src.endsWith("#still"));
 $("github").href = $("handle").href = me.github;
 $("handle").textContent = me.github.split("/").pop();
 const icon = (name) => el("img",{src:"assets/"+name+".svg",alt:""});
@@ -324,6 +317,8 @@ drawLog();
 drawShow();
 if (find(state.skill) && location.hash.slice(1) === state.skill) jump(state.skill);
 </script>
+<script src="banner.js"></script>
+<script src="launch.js"></script>
 <script src="lab.js"></script>
 </body>
 </html>
